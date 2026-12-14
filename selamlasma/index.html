@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>DURAK-HAVA DEMİR İLKOKULU SELAMLAŞMA FANUSU</title>
+<meta name="theme-color" content="#D7262E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --kirmizi:#D7262E; --kirmizi-koyu:#B3121D; --kirmizi-acik:#E8545A; --pembe:#FDF1F2;
+          --cizgi:#F3C9CC; --kart-cizgi:#F7DADC; --yazi:#2B2B33; --gri:#8A8A95; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         color:var(--yazi); background:var(--pembe); -webkit-font-smoothing:antialiased; min-height:100vh; }
+  .sayfa { max-width:560px; margin:0 auto; padding:22px 14px 36px; }
+  h1 { text-align:center; color:var(--kirmizi); font-weight:800; font-size:clamp(1.1rem, 5vw, 1.5rem);
+       line-height:1.35; letter-spacing:-.01em; margin:6px 0 20px; }
+  .blk { background:#fff; border:1px solid var(--kart-cizgi); border-radius:18px; padding:16px 14px; margin-bottom:12px; }
+  label, .lb { display:block; font-size:.95rem; font-weight:700; margin:0 0 8px; }
+  .fi { width:100%; background:#fff; border:1.5px solid var(--cizgi); border-radius:12px; padding:12px 13px;
+        font:inherit; font-size:16px; color:var(--yazi); outline:none; transition:border-color .15s, box-shadow .15s; }
+  .fi:focus { border-color:var(--kirmizi); box-shadow:0 0 0 3px rgba(215,38,46,.12); }
+  textarea.fi { resize:vertical; min-height:120px; line-height:1.5; }
+  .chips { display:flex; gap:6px; flex-wrap:nowrap; }
+  .ch { flex:1; min-width:0; height:44px; padding:0; border-radius:11px; border:1.5px solid var(--cizgi); background:#fff;
+        color:var(--gri); font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; transition:all .12s; }
+  .ch.on { background:var(--kirmizi); border-color:var(--kirmizi); color:#fff; }
+  .ara { height:14px; }
+  .hata { color:var(--kirmizi-koyu); font-size:.85rem; margin:6px 0 0; min-height:0; }
+  .hata:empty { display:none; }
+  .gonder { width:100%; height:60px; border:none; border-radius:30px; background:var(--kirmizi); color:#fff;
+            font:inherit; font-size:1.15rem; font-weight:800; display:flex; align-items:center; justify-content:center;
+            gap:14px; cursor:pointer; margin-top:6px; box-shadow:0 8px 20px rgba(215,38,46,.25); }
+  .gonder:active { transform:scale(.98); }
+  .gonder[disabled] { opacity:.7; cursor:wait; }
+  .ok { width:40px; height:40px; border-radius:50%; background:var(--kirmizi-acik); display:inline-flex; align-items:center; justify-content:center; }
+  .basari { display:none; text-align:center; background:#fff; border:1px solid var(--kart-cizgi); border-radius:18px; padding:30px 18px; }
+  .basari .tik { width:72px; height:72px; border-radius:50%; background:var(--kirmizi); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .basari h2 { margin:0 0 8px; font-size:1.25rem; }
+  .basari p { margin:0 0 20px; color:var(--gri); }
+  .uyari { background:#fff4d6; color:#6b4b00; border-radius:12px; padding:12px; font-size:.85rem; margin-bottom:12px; display:none; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <h1>DURAK-HAVA DEMİR İLKOKULU<br>SELAMLAŞMA FANUSU</h1>
+
+  <div class="uyari" id="uyari">Kurulum tamamlanmadı: SCRIPT_URL henüz girilmemiş.</div>
+
+  <form id="form" novalidate>
+    <div class="blk">
+      <label for="ad">Öğrencinin adı soyadı</label>
+      <input class="fi" id="ad" name="ad" autocomplete="name" placeholder="Ayşe Yılmaz" maxlength="100">
+      <p class="hata" id="h-ad"></p>
+    </div>
+
+    <div class="blk">
+      <span class="lb">Sınıfı</span>
+      <div class="chips" id="sinif" role="radiogroup" aria-label="Sınıfı">
+        <button type="button" class="ch" data-v="1">1</button><button type="button" class="ch" data-v="2">2</button><button type="button" class="ch" data-v="3">3</button><button type="button" class="ch" data-v="4">4</button>
+      </div>
+      <p class="hata" id="h-sinif"></p>
+      <div class="ara"></div>
+      <span class="lb">Şubesi</span>
+      <div class="chips" id="sube" role="radiogroup" aria-label="Şubesi">
+        <button type="button" class="ch" data-v="A">A</button><button type="button" class="ch" data-v="B">B</button><button type="button" class="ch" data-v="C">C</button><button type="button" class="ch" data-v="D">D</button><button type="button" class="ch" data-v="E">E</button><button type="button" class="ch" data-v="F">F</button>
+      </div>
+      <p class="hata" id="h-sube"></p>
+    </div>
+
+    <div class="blk">
+      <label for="gorev">Görevim</label>
+      <input class="fi" id="gorev" name="gorev" placeholder="Okul görevlisine günaydın demek" maxlength="300">
+      <p class="hata" id="h-gorev"></p>
+    </div>
+
+    <div class="blk">
+      <label for="nasil">Görevi nasıl gerçekleştirdin?</label>
+      <textarea class="fi" id="nasil" name="nasil" rows="5" maxlength="3000" placeholder="Kimi, nerede, nasıl selamladın? O kişi ne dedi, sen ne hissettin?"></textarea>
+      <p class="hata" id="h-nasil"></p>
+    </div>
+
+    <button type="submit" class="gonder" id="gonder">
+      <span id="gonder-yazi">Gönder</span>
+      <span class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+    </button>
+    <p class="hata" id="h-genel" style="text-align:center"></p>
+  </form>
+
+  <div class="basari" id="basari">
+    <div class="tik"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>Teşekkürler!</h2>
+    <p>Görevin öğretmenine iletildi.</p>
+    <button type="button" class="gonder" id="yeni">Yeni kayıt</button>
+  </div>
+</div>
+
+<script>
+  // Apps Script "Web uygulaması URL'si" buraya yapıştırılacak:
+  var SCRIPT_URL = "";
+
+  var secim = { sinif: "", sube: "" };
+  if (!SCRIPT_URL) document.getElementById("uyari").style.display = "block";
+
+  ["sinif", "sube"].forEach(function (id) {
+    var g = document.getElementById(id);
+    g.querySelectorAll(".ch").forEach(function (b) {
+      b.setAttribute("role", "radio");
+      b.addEventListener("click", function () {
+        g.querySelectorAll(".ch").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("on"); b.setAttribute("aria-checked", "true");
+        secim[id] = b.dataset.v;
+        hata(id, "");
+      });
+    });
+  });
+
+  function hata(alan, mesaj) { document.getElementById("h-" + alan).textContent = mesaj; }
+  ["ad", "gorev", "nasil"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () { hata(id, ""); });
+  });
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ad = document.getElementById("ad").value.trim();
+    var gorev = document.getElementById("gorev").value.trim();
+    var nasil = document.getElementById("nasil").value.trim();
+    var tamam = true;
+    if (ad.length < 3) { hata("ad", "Adını ve soyadını yaz."); tamam = false; }
+    if (!secim.sinif) { hata("sinif", "Sınıfını seç."); tamam = false; }
+    if (!secim.sube) { hata("sube", "Şubeni seç."); tamam = false; }
+    if (!gorev) { hata("gorev", "Görevini yaz."); tamam = false; }
+    if (nasil.length < 10) { hata("nasil", "Görevi nasıl yaptığını biraz daha ayrıntılı anlat."); tamam = false; }
+    if (!tamam) return;
+    if (!SCRIPT_URL) { hata("genel", "Form henüz Google E-Tablo'ya bağlanmadı."); return; }
+
+    var btn = document.getElementById("gonder");
+    btn.disabled = true;
+    document.getElementById("gonder-yazi").textContent = "Gönderiliyor…";
+    hata("genel", "");
+
+    var veri = new URLSearchParams({ ad: ad, sinif: secim.sinif, sube: secim.sube, gorev: gorev, nasil: nasil });
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: veri })
+      .then(function () {
+        document.getElementById("form").style.display = "none";
+        document.getElementById("basari").style.display = "block";
+        window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        hata("genel", "Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        document.getElementById("gonder-yazi").textContent = "Gönder";
+      });
+  });
+
+  document.getElementById("yeni").addEventListener("click", function () {
+    document.getElementById("form").reset();
+    document.querySelectorAll(".ch").forEach(function (x) { x.classList.remove("on"); });
+    secim = { sinif: "", sube: "" };
+    document.getElementById("basari").style.display = "none";
+    document.getElementById("form").style.display = "block";
+  });
+</script>
+</body>
+</html>
