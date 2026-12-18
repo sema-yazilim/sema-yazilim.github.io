@@ -42,6 +42,22 @@
     else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); }
     else { alert("Tam ekran için F11 tuşunu kullanabilirsiniz."); }
   };
+  // Uygulama oyun başlarken tam ekran isterse, tam ekranı bu sayfa açar (uyarıda kısa site adı görünür).
+  var sonKaynak = null;
+  function durumBildir() { try { sonKaynak && sonKaynak.postMessage({ hzo: "tamDurum", ac: !!(document.fullscreenElement || document.webkitFullscreenElement) }, "*"); } catch (e) {} }
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.hzo !== "tam" || e.source !== f.contentWindow && !/googleusercontent\.com$|script\.google\.com$/.test(new URL(e.origin).hostname)) return;
+    sonKaynak = e.source;
+    var el = document.documentElement, acik = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (d.ac === false) { if (acik) (document.exitFullscreen || document.webkitExitFullscreen).call(document); setTimeout(durumBildir, 50); return; }
+    if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
+      var p = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+      if (p && p.catch) p.catch(function () {});
+    }
+    setTimeout(durumBildir, 50);
+  });
+  document.addEventListener("fullscreenchange", durumBildir);
 </script>
 </body>
 </html>
