@@ -3,61 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIZLI OKUMA · Şema Yazılım</title>
-<meta name="theme-color" content="#e30a17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
-<style>
-  /* Uygulamanın adresi: Apps Script'te "Dağıtımları yönet > Yeni sürüm" ile güncellediğinizde bu adres değişmez. */
-  html, body { margin:0; height:100%; background:#fffafa; overflow:hidden; font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; background:#fffafa; }
-  .arac { position:fixed; right:12px; bottom:12px; z-index:5; display:flex; gap:8px; opacity:.55; transition:opacity .2s; }
-  .arac:hover, .arac:focus-within { opacity:1; }
-  .arac a, .arac button { display:inline-flex; align-items:center; gap:6px; border:0; cursor:pointer; text-decoration:none;
-    font:700 13px system-ui, sans-serif; color:#fff; background:#1c1c24; border-radius:999px; padding:8px 13px; box-shadow:0 6px 16px rgba(0,0,0,.25); }
-  .arac button { background:#e30a17; }
-  .yuk { position:fixed; inset:0; display:grid; place-items:center; color:#b80812; font:800 18px system-ui, sans-serif; pointer-events:none; }
-  @media (max-width:600px) { .arac span { display:none; } }
-</style>
+<title>HIZLI OKUMA · ŞEMA YAZILIM</title>
+<meta name="robots" content="noindex">
+<script>
+  // Hızlı Okuma yeni adresine taşındı. Veli linkleri gibi parametreler (?v=...) aynen aktarılır.
+  location.replace("https://hizli-okuma-c7718.web.app/" + (location.search || "") + (location.hash || ""));
+</script>
+<meta http-equiv="refresh" content="0; url=https://hizli-okuma-c7718.web.app/">
+<style>body{margin:0;display:grid;place-items:center;height:100vh;background:#fffafa;color:#b80812;font:800 18px system-ui,sans-serif}a{color:#e30a17}</style>
 </head>
 <body>
-<div class="yuk" id="yuk">HIZLI OKUMA yükleniyor…</div>
-<iframe id="uyg" title="Hızlı Okuma" allow="fullscreen; clipboard-write" allowfullscreen></iframe>
-<div class="arac">
-  <button id="tam" type="button" title="Tam ekran">⛶ <span>Tam ekran</span></button>
-  <a id="yeni" target="_blank" rel="noopener" title="Yeni sekmede aç">↗ <span>Yeni sekmede aç</span></a>
-</div>
-<script>
-  var UYGULAMA = "https://script.google.com/macros/s/AKfycbx3V00cniB5Q03fA5SRbESC5EU3v8llTTMItmSsEfXLCm1MIZamXuQbjYeqMnLK-fEO/exec";
-  // Veli bağlantısı gibi parametreler (?v=...) uygulamaya aynen aktarılır.
-  var adres = UYGULAMA + (location.search || "");
-  var f = document.getElementById("uyg");
-  f.onload = function () { document.getElementById("yuk").style.display = "none"; };
-  f.src = adres;
-  document.getElementById("yeni").href = adres;
-  var tam = document.getElementById("tam");
-  tam.onclick = function () {
-    var d = document, el = d.documentElement;
-    if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
-    else if (el.requestFullscreen) { el.requestFullscreen().catch(function () { alert("Tarayıcınız tam ekrana izin vermedi. F11 tuşunu kullanabilirsiniz."); }); }
-    else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); }
-    else { alert("Tam ekran için F11 tuşunu kullanabilirsiniz."); }
-  };
-  // Uygulama oyun başlarken tam ekran isterse, tam ekranı bu sayfa açar (uyarıda kısa site adı görünür).
-  var sonKaynak = null;
-  function durumBildir() { try { sonKaynak && sonKaynak.postMessage({ hzo: "tamDurum", ac: !!(document.fullscreenElement || document.webkitFullscreenElement) }, "*"); } catch (e) {} }
-  window.addEventListener("message", function (e) {
-    var d = e.data || {};
-    if (d.hzo !== "tam" || e.source !== f.contentWindow && !/googleusercontent\.com$|script\.google\.com$/.test(new URL(e.origin).hostname)) return;
-    sonKaynak = e.source;
-    var el = document.documentElement, acik = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    if (d.ac === false) { if (acik) (document.exitFullscreen || document.webkitExitFullscreen).call(document); setTimeout(durumBildir, 50); return; }
-    if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
-      var p = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
-      if (p && p.catch) p.catch(function () {});
-    }
-    setTimeout(durumBildir, 50);
-  });
-  document.addEventListener("fullscreenchange", durumBildir);
-</script>
+<p>Hızlı Okuma açılıyor… <a href="https://hizli-okuma-c7718.web.app/">Açılmazsa dokunun</a></p>
 </body>
 </html>
